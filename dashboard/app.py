@@ -165,7 +165,7 @@ if df.empty:
 
 now_tn = pd.Timestamp.now(tz="Africa/Tunis").tz_localize(None)  # times are stored in Tunis local time
 current = latest_per_city(df, now_tn)
-stale = df["time"].max() < now_tn
+stale = df["time"].max() < now_tn - pd.Timedelta(days=1)  # daily pipeline: allow one day of slack
 shown_hour = current["time"].max()
 
 with st.sidebar:
@@ -191,13 +191,13 @@ status_text = (
 st.markdown(
     "<div class='headline'>Weather and air quality across Tunisia</div>"
     "<p class='lede'>Hourly temperature, humidity, wind and airborne dust for all 24 "
-    "governorates, refreshed every hour by an automated data pipeline</p>"
+    "governorates, refreshed every day by an automated data pipeline</p>"
     f"<div class='status'><span class='dot{' stale' if stale else ''}'></span>{status_text}</div>",
     unsafe_allow_html=True,
 )
 
 cards = [
-    card("grid", "Coverage", "Governorates", str(df["city"].nunique()), "cities", "Monitored hourly"),
+    card("grid", "Coverage", "Governorates", str(df["city"].nunique()), "cities", "Monitored daily"),
     card("thermo", "National average", "Tunisia", f"{current['temperature_2m'].mean():.1f}", "°C",
          "Average of all governorates"),
     extreme_card("pin", "Hottest location", extreme(current, "temperature_2m"), "temperature_2m",
