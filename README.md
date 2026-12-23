@@ -147,11 +147,15 @@ Daily averages for 24 governorates were exported from the PostgreSQL database, l
 Daily averages cover 19 November to 24 December 2026 (36 days). The period includes forecast hours from Open-Meteo and CAMS, so the most recent days are model predictions.
 
 **Daily PM2.5 per city**
+<br><br>
+
 ![Daily PM2.5 per city](docs/daily_pm25.png)
 
 <br><br>
 
 **Average PM2.5 per city over the period**
+<br><br>
+
 ![Average PM2.5 per city](docs/avg_pm25_city.png)
 
 ## License
