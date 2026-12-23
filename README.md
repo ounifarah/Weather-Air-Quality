@@ -137,7 +137,7 @@ For Streamlit Community Cloud, add this secret:
 DATABASE_URL = "postgresql+psycopg2://USER:PASSWORD@HOST:PORT/DATABASE"
 ```
 
-The PostgreSQL database must already contain the `hourly_measurements` table and
+The PostgreSQL database must already contain the `daily_measurements` table and
 data produced by the ETL pipeline.
 
 ## License
