@@ -138,7 +138,19 @@ DATABASE_URL = "postgresql+psycopg2://USER:PASSWORD@HOST:PORT/DATABASE"
 ```
 
 The PostgreSQL database must already contain the `daily_measurements` table and
-data produced by the ETL pipeline.
+data produced by the ETL pipeline. 
+
+## BigQuery analysis
+
+Daily averages for 24 governorates were exported from the PostgreSQL database, loaded into Google BigQuery (`weather-aq.weather_tn.daily_measurements`), and queried with SQL. The queries are in [`sql/bigquery_queries.sql`](sql/bigquery_queries.sql).
+
+Daily averages cover 19 November to 24 December 2026 (36 days). The period includes forecast hours from Open-Meteo and CAMS, so the most recent days are model predictions.
+
+**Daily PM2.5 per city**
+![Daily PM2.5 per city](docs/daily_pm25.png)
+
+**Average PM2.5 per city over the period**
+![Average PM2.5 per city](docs/avg_pm25_city.png)
 
 ## License
 
