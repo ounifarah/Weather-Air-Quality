@@ -149,6 +149,7 @@ Daily averages cover 19 November to 24 December 2026 (36 days). The period inclu
 **Daily PM2.5 per city**
 ![Daily PM2.5 per city](docs/daily_pm25.png)
 
+<br>
 **Average PM2.5 per city over the period**
 ![Average PM2.5 per city](docs/avg_pm25_city.png)
 
